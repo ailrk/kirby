@@ -130,7 +130,8 @@ require("lazy").setup({
                     vim.fn.expand("$HOME/note"),
                     vim.fn.expand("$HOME/repo/home"),
                 },
-                default_theme = "light"
+                default_theme = "light",
+                extra_languages = { "haskell", "elm", "ocaml" },
             })
         end,
     },

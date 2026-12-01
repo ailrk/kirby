@@ -65,6 +65,17 @@ vim.lsp.config('hls', {
 })
 
 
+-- HACK ALERT!
+-- HLS bugs out when you have one cabal file multiple libraries that depends on
+-- each other. This is a temporary fix so it doesn't shot at me. If there is
+-- false positive just fix with the compiler error.
+vim.lsp.handlers["textDocument/publishDiagnostics"] = function(_, result, ctx, config)
+  result.diagnostics = vim.tbl_filter(function(d)
+    return not (d.message:find("Overlapping instances"))
+  end, result.diagnostics)
+  vim.lsp.diagnostic.on_publish_diagnostics(_, result, ctx, config)
+end
+
 -- Rust
 vim.lsp.config('rust_analyzer', {
     cmd = {"rust-analyzer"},
