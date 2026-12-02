@@ -16,6 +16,7 @@ end
 
 local indent_blacklist = {
     haskell = true,
+    ocaml = true,
     -- python = true,
     -- nix = true,
 }
