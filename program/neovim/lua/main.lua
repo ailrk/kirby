@@ -164,39 +164,6 @@ require("lazy").setup({
         end
     },
 
-    {
-        'milanglacier/minuet-ai.nvim',
-        config = function()
-            require('minuet').setup({
-                provider = 'openai_compatible',
-                provider_options = {
-                    openai_compatible = {
-                        model = 'copilot',
-                        end_point = 'http://localhost:11435/v1/chat/completions',
-                        name = 'LiteLLM',
-                        api_key = 'TERM',
-                        stream = true,
-                        optional = {
-                            max_tokens = 512,
-                            stop = { "\n\n" },
-                        }
-                    }
-                },
-                virtualtext = {
-                    auto_trigger_ft = {},
-                    keymap = {
-                        accept = '<A-A>',
-                        accept_line = '<A-a>',
-                        accept_n_lines = '<A-z>',
-                        prev = '<A-[>',
-                        next = '<A-]>',
-                        dismiss = '<A-e>',
-                    },
-                }
-            })
-        end
-    },
-
     -- Nvim
     { 'nvim-lua/plenary.nvim' },
     { 'nvim-telescope/telescope.nvim' },
@@ -236,13 +203,24 @@ require("lazy").setup({
 
     {
         'echasnovski/mini.nvim',
-        commit = 'a995fe9cd4193fb492b5df69175a351a74b3d36b',
+        commit = '1345d191bb3da9c7b0e977f4387c5761f9bff68d',
         config = function()
-            require('mini.completion').setup()
+            -- Never auto-insert or auto-select the first completion match
+            vim.opt.completeopt = { 'menuone', 'noselect', 'noinsert' }
+
+            -- Stop keyword completion from scanning unloaded buffers ('u'),
+            -- tags ('t'), and included files ('i') that cause 2s directory
+            -- freezes
+            vim.opt.complete = { '.', 'w', 'b' }
+
+            require('mini.completion').setup({
+                fallback_action = '<C-n>',
+            })
+
             local imap_expr = function(lhs, rhs)
                 vim.keymap.set('i', lhs, rhs, { expr = true })
             end
-            imap_expr('<Tab>',    [[pumvisible() ? "\<C-n>" : "\<Tab>"]])
+            imap_expr('<Tab>',   [[pumvisible() ? "\<C-n>" : "\<Tab>"]])
             imap_expr('<S-Tab>', [[pumvisible() ? "\<C-p>" : "\<S-Tab>"]])
         end
     },
