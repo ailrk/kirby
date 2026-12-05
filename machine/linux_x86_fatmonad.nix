@@ -22,7 +22,7 @@ in
   };
 
   config = mkIf config.kirby.home.linux_x86.fatmonad.enable {
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
     home.username = "fatmonad";
     home.homeDirectory = "/home/fatmonad";
     manual.manpages.enable = false;
@@ -106,7 +106,7 @@ in
         pkgs.discord
         pkgs.aseprite
         pkgs.tiled
-        pkgs.quickemu
+        pkgs.amdgpu_top
 
         pkgs.upscayl
         pkgs.winetricks

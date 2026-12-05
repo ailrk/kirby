@@ -12,7 +12,6 @@
   pkgs.fio
   pkgs.acpi
   pkgs.ncmpcpp
-  pkgs.lldb
   pkgs.qemu
   pkgs.direnv
   pkgs.sops
@@ -40,6 +39,11 @@
   pkgs.confetty
   pkgs.p7zip
   pkgs.github-copilot-cli
+  pkgs.unar
+  pkgs.tokei
+  pkgs.scanmem
+  pkgs.minisat
+  pkgs.concurrently
 
   # new core
   pkgs.rsync
@@ -75,6 +79,7 @@
   pkgs.bottles
   pkgs.tree-sitter
   pkgs.claude-code
+  pkgs.antigravity-cli
 
   # langs
   pkgs.valgrind
@@ -164,7 +169,7 @@
   pkgs.ibus
   pkgs.ibus-engines.pinyin
   pkgs.nautilus
-  pkgs.libsForQt5.qt5.qttools
+  pkgs.qt5.qttools
   pkgs.xournalpp
   pkgs.blueman
   pkgs.mupdf
@@ -172,6 +177,5 @@
   pkgs.font-manager
 
   # Mine
-  (pkgs.callPackage ./pkgs/sgaunpack.nix {})
   (inputs.nixon.packages.${pkgs.system}.default)
 ]
