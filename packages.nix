@@ -71,12 +71,12 @@
   # nix
   pkgs.any-nix-shell
   pkgs.nixfmt
+  pkgs.nix-du
 
   # apps
   pkgs.awscli
   pkgs.opentofu
   pkgs.litellm
-  pkgs.bottles
   pkgs.tree-sitter
   pkgs.claude-code
   pkgs.antigravity-cli

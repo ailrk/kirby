@@ -43,6 +43,13 @@ set PATH $PATH $HOME/.config/rofi/scripts/
 
 set -gx FZF_DEFAULT_OPTS "--height 50% --layout=reverse --border"
 
+function nixq
+    echo '=== roots'
+    nix-store --query --roots $argv[1]
+    echo '=== referrers'
+    nix-store --query --referrers $argv[1]
+end
+
 # alias
 alias vim="nvim"
 alias g="git"
@@ -54,4 +61,6 @@ alias qq="exit"
 alias t="tmux"
 alias hf="find $HOME | fzf --header='Search from $HOME'"
 alias ff="find . | fzf --header='Search from .'"
+alias nixpic="nix path-info --recursive --size --all | awk '{ print \$2, \$1 }' | sort -nr | numfmt --field=1 --to=iec | less"
+
 direnv hook fish | source
