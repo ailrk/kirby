@@ -202,7 +202,7 @@ require("lazy").setup({
     },
 
     {
-        'echasnovski/mini.nvim',
+        'nvim-mini/mini.nvim',
         commit = '1345d191bb3da9c7b0e977f4387c5761f9bff68d',
         config = function()
             -- Never auto-insert or auto-select the first completion match
