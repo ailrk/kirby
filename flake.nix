@@ -33,6 +33,11 @@
       url = "github:nix-community/neovim-nightly-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    zerostack = {
+      url = "github:gi-dellav/zerostack";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, sops-nix, ... }@inputs: {

@@ -60,6 +60,7 @@ in
         fish.enable = true;
         ueberzugpp.enable = true;
         fcitx5.enable = true;
+        zerostack.enable = true;
       };
 
       service = {

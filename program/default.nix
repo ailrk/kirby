@@ -19,6 +19,7 @@
     ./ueberzugpp.nix
     ./fcitx5.nix
     ./delta.nix
+    ./zerostack.nix
   ];
 
   programs.direnv = {
