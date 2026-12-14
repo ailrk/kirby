@@ -127,6 +127,7 @@ require("lazy").setup({
                 debounce_ms = 20,
                 extra_asset_roots = {
                     vim.fn.expand("$HOME/repo/note"),
+                    vim.fn.expand("$HOME/repo/10-INUSE/note"),
                     vim.fn.expand("$HOME/note"),
                     vim.fn.expand("$HOME/repo/home"),
                 },
@@ -137,7 +138,7 @@ require("lazy").setup({
     },
 
     {
-        dir = vim.fn.expand("$HOME/repo/printlog.nvim"),
+        'ailrk/printlog.nvim',
         config = function()
             require("printlog").setup()
         end
@@ -148,10 +149,6 @@ require("lazy").setup({
         config = function()
             require("curl").setup()
         end
-    },
-
-    {
-        dir = vim.fn.expand("$HOME/repo/excalidraw.nvim"),
     },
 
     { 'ailrk/random-word-picker.nvim' },
