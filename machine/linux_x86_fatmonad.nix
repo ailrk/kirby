@@ -108,6 +108,7 @@ in
         pkgs.tiled
         pkgs.amdgpu_top
 
+        (inputs.raddbg.legacyPackages.${pkgs.system}.raddebugger)
         pkgs.upscayl
         pkgs.winetricks
         pkgs.wineWow64Packages.staging
