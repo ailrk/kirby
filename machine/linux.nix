@@ -17,13 +17,6 @@ with lib;
          GEMINI_API_KEY = {};
          MISTRAL_API_KEY = {};
       };
-      templates = {
-        "litellm-env".content = ''
-          OPENROUTER_API_KEY=${config.sops.placeholder.OPENROUTER_API_KEY}
-          GEMINI_API_KEY=${config.sops.placeholder.GEMINI_API_KEY}
-          MISTRAL_API_KEY=${config.sops.placeholder.MISTRAL_API_KEY}
-        '';
-      };
     };
 
     xdg.configFile."fontconfig/conf.d/99-custom.conf".text = ''
