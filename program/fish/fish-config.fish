@@ -55,8 +55,12 @@ alias vim="nvim"
 alias g="git"
 alias r="ranger"
 alias ls="eza --header --git"
-alias ssrsa="bass eval '$(ssh-agent -s)' && ssh-add -k ~/.ssh/id_rsa"
-alias ssid25519="bass eval '$(ssh-agent -s)' && ssh-add -k ~/.ssh/id_ed25519"
+# the agent runs as a user service (services.ssh-agent, SSH_AUTH_SOCK is set):
+# just add the key. (These used to be "...$(ssh-agent -s)..." in double
+# quotes, which fish expands when the alias is defined: two new agents for
+# every shell started, never stopped.)
+alias ssrsa='ssh-add -k ~/.ssh/id_rsa'
+alias ssid25519='ssh-add -k ~/.ssh/id_ed25519'
 alias qq="exit"
 alias t="tmux"
 alias hf="find $HOME | fzf --header='Search from $HOME'"
