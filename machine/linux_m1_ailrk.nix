@@ -68,15 +68,6 @@ in
       service = {
         dunst.enable = true;
         ollama.enable = true;
-        litellm = {
-          enable = true;
-          instances = {
-            copilot = {
-              model = "mistral/codestral-latest";
-              apiKey = "os.environ/MISTRAL_API_KEY";
-            };
-          };
-        };
       };
       linux.enable = true;
     };

@@ -76,7 +76,6 @@
   # apps
   pkgs.awscli
   pkgs.opentofu
-  pkgs.litellm
   pkgs.tree-sitter
   pkgs.claude-code
   pkgs.antigravity-cli
