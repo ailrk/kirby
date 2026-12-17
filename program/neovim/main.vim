@@ -85,6 +85,7 @@ nnoremap <space>n  <cmd>NERDTreeFind<cr>
 " floatterm
 "
 let g:floaterm_width = 0.8
+let g:floaterm_shell = 'fish'
 nmap <leader>a :FloatermToggle<CR>
 tnoremap <silent> <leader>a  <C-\><C-n>:FloatermToggle<CR>
 tnoremap <Esc> <C-\><C-n>

@@ -23,10 +23,26 @@ vim.opt.foldmethod = "expr"                             -- Tell Neovim to use an
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"    -- Use Neovim's built-in Treesitter fold expression
 vim.opt.foldlevelstart = 99                             -- Prevent all folds from closing automatically when opening a file
 vim.opt.termguicolors = true
+vim.opt.shell = "/usr/bin/env bash"
 vim.o.winborder = 'rounded'
 
 vim.opt.title = true
 vim.opt.titlestring = "%{expand('%:t')}%( %m%)"         -- Show editing state on title
+
+-- clipboard
+vim.opt.clipboard = "unnamedplus"
+vim.g.clipboard = {
+  name = "wl-clipboard",
+  copy = {
+    ["+"] = "wl-copy",
+    ["*"] = "wl-copy",
+  },
+  paste = {
+    ["+"] = "wl-paste --no-newline",
+    ["*"] = "wl-paste --no-newline",
+  },
+  cache_enabled = 0,
+}
 
 vim.filetype.add({
     pattern = {
