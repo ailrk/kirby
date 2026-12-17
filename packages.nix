@@ -174,7 +174,6 @@
   pkgs.mupdf
   pkgs.zathura
   pkgs.font-manager
-  pkgs.tailscale
 
   # Mine
   (inputs.nixon.packages.${pkgs.system}.default)

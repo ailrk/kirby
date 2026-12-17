@@ -65,6 +65,7 @@ in
 
       service = {
         dunst.enable = true;
+        tailscale.enable = true;
         ollama = {
           enable = true;
           amd = true;

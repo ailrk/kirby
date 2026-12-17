@@ -67,6 +67,7 @@ in
       };
       service = {
         dunst.enable = true;
+        tailscale.enable = true;
         ollama.enable = true;
       };
       linux.enable = true;
