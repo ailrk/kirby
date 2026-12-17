@@ -80,6 +80,7 @@
   pkgs.tree-sitter
   pkgs.claude-code
   pkgs.antigravity-cli
+  pkgs.pi-coding-agent
 
   # langs
   pkgs.valgrind

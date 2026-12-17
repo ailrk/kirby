@@ -1,0 +1,224 @@
+#!/usr/bin/env lua
+--
+-- redact.lua — replace secrets with <REDACTED> placeholders so you can share
+-- the shape of a file without leaking credentials.
+--
+-- Handles:
+--   * PEM private key blocks (BEGIN/END headers kept, body replaced)
+--   * assignments whose key looks sensitive: export FOO=..., FOO=...,
+--     "foo": "...",  foo: ...   (bash, .env, JSON, YAML, ini, ...)
+--   * well-known secret formats: AWS, GitHub, GitLab, Slack, Stripe, npm,
+--     Google, OpenAI/Anthropic-style keys, JWTs
+--   * "Bearer <token>" and user:password@ inside connection URLs
+--
+-- Usage:
+--   redact.lua [-i] [-a] [file ...]
+--     -i   redact in place (default: stdout)
+--     -a   aggressive: also redact long random-looking strings (40+ chars)
+--   no files, or "-" as a file -> read stdin.  A summary of what was
+--   redacted goes to stderr.
+--
+-- Note: written for Lua 5.5 patterns — no {n} quantifiers, no quantified
+-- groups; minimum lengths are checked in the replacement callbacks.
+
+local PLACEHOLDER = "<REDACTED>"
+
+-- words that make a key sensitive (after splitting on _ - . and camelCase)
+local SENSITIVE_WORDS = {
+    key = true, token = true, secret = true, password = true,
+    passwd = true, pass = true, pwd = true, auth = true,
+    authorization = true, credential = true, credentials = true,
+    salt = true, signature = true, private = true, apikey = true,
+}
+
+local counts = {}
+
+local function bump(kind)
+    counts[kind] = (counts[kind] or 0) + 1
+end
+
+-- "clientSecret", "api_key", "db.pass" -> any word in SENSITIVE_WORDS?
+local function is_sensitive_key(key)
+    local spaced = key:gsub("(%l)(%u)", "%1 %2")
+    for w in spaced:gmatch("[^%s_%.%-]+") do
+        if SENSITIVE_WORDS[w:lower()] then
+            return true
+        end
+    end
+    return false
+end
+
+-- raw secret formats: { kind, pattern, minlen }
+-- minlen guards against short false positives; the whole match is checked.
+local RAW = {
+    { "aws-access-key-id",   "AKIA[%u%d]+",                              20 },
+    { "anthropic-key",       "sk%-ant%-[%w]+[%w%-_]*",                   27 },
+    { "openai-style-key",    "sk%-[%w]+[%w_%-]*",                        24 },
+    { "github-token",        "gh[pousr]_%w+",                            40 },
+    { "github-pat",          "github_pat_[%w_]+",                        26 },
+    { "gitlab-pat",          "glpat%-[%w_%-]+",                          26 },
+    { "slack-token",         "xox[baprs]%-%w[%w%-%_]*",                  20 },
+    { "npm-token",           "npm_[%w]+",                                40 },
+    { "stripe-key",          "[rs]k_live_[%w_]+",                        27 },
+    { "google-api-key",      "AIza[%w_%-]+",                             34 },
+    { "google-oauth-token",  "ya29%.[%w_%-]+",                           15 },
+    { "jwt",                 "eyJ[%w_%-%./+]+%.[%w_%-%./+]+%.[%w_%-%./+]+", 20 },
+}
+
+local aggressive = false
+local in_private_key = false
+
+local function redact_line(line)
+    -- PEM private key blocks: keep BEGIN/END headers, eat the body
+    if line:match("^%-+BEGIN[%s]-.-PRIVATE[%s]-KEY%-+%-$") then
+        in_private_key = true
+        return line
+    end
+    if in_private_key then
+        if line:match("^%-+END") then
+            in_private_key = false
+        end
+        bump("private-key-body")
+        return PLACEHOLDER
+    end
+
+    -- JSON style:  "key": "value"
+    line = line:gsub('"([^"]+)"(%s*:%s*)"([^"]*)"', function(key, sep, val)
+        if is_sensitive_key(key) then
+            bump("assignment:" .. key)
+            return '"' .. key .. '"' .. sep .. '"' .. PLACEHOLDER .. '"'
+        end
+        return '"' .. key .. '"' .. sep .. '"' .. val .. '"'
+    end)
+
+    -- shell / env / yaml / ini style:  [export ]key=value  or  key: value
+    local key = line:match("^%s*export%s+([%w_%-%.]+)%s*=")
+             or line:match("^%s*([%w_%-%.]+)%s*=")
+             or line:match("^%s*([%w_%-%.]+)%s*:")
+    if key and is_sensitive_key(key) then
+        -- NB: don't use `a, b = m() or m2()` — `or` truncates to one value
+        local prefix, value = line:match("^(.*[%w_%-%.]+%s*=%s*)(.*)$")
+        if not prefix then
+            prefix, value = line:match("^(.*[%w_%-%.]+%s*:%s*)(.*)$")
+        end
+        if value and value ~= "" then       -- skip bare mapping headers
+            local q = value:match('^(["\'])')
+            if q and value:sub(-1) == q then    -- keep quoting style
+                value = q .. PLACEHOLDER .. q
+            else
+                value = PLACEHOLDER
+            end
+            bump("assignment:" .. key)
+            line = prefix .. value
+        end
+    end
+
+    -- known raw secret formats
+    for _, rule in ipairs(RAW) do
+        local name, pat, min = rule[1], rule[2], rule[3]
+        line = line:gsub(pat, function(m)
+            if #m >= min then
+                bump(name)
+                return PLACEHOLDER
+            end
+            return m
+        end)
+    end
+
+    -- Bearer tokens (keep the word "Bearer" so headers stay readable)
+    line = line:gsub("(Bearer%s+)([%w%.%-%_=/+]+)", function(word, tok)
+        if #tok >= 16 then
+            bump("bearer-token")
+            return word .. PLACEHOLDER
+        end
+        return word .. tok
+    end)
+
+    -- user:password@host in connection URLs (keep scheme, user and @)
+    line = line:gsub("([%w%+%.%-]+://[%w%.%-_]*):([^@%s/]+)@",
+        function(scheme, pw)
+            bump("url-credentials")
+            return scheme .. ":" .. PLACEHOLDER .. "@"
+        end)
+
+    -- aggressive: long random-looking blobs
+    if aggressive then
+        line = line:gsub("[%w/+=]+", function(m)
+            if #m >= 40 then
+                bump("long-random-string")
+                return PLACEHOLDER
+            end
+            return m
+        end)
+        line = line:gsub("[%x]+", function(m)
+            if #m >= 64 then
+                bump("long-hex-string")
+                return PLACEHOLDER
+            end
+            return m
+        end)
+    end
+
+    return line
+end
+
+local function process(text)
+    local out = {}
+    for line in ((text or "") .. "\n"):gmatch("([^\n]*)\n") do
+        out[#out + 1] = redact_line(line)
+    end
+    return table.concat(out, "\n")
+end
+
+-- ---------------------------------------------------------------- main
+
+local in_place = false
+local files = {}
+
+for _, a in ipairs({ ... }) do
+    if a == "-i" then
+        in_place = true
+    elseif a == "-a" then
+        aggressive = true
+    elseif a == "-h" or a == "--help" then
+        print("usage: redact.lua [-i] [-a] [file ...]   (no file -> stdin)")
+        os.exit(0)
+    else
+        files[#files + 1] = a
+    end
+end
+
+if #files == 0 then
+    io.write(process(io.read("a") or ""))
+else
+    for _, f in ipairs(files) do
+        local text
+        if f == nil or f == "-" then
+            text = io.read("a") or ""
+        else
+            local fh = assert(io.open(f, "r"))
+            text = fh:read("a")
+            fh:close()
+        end
+        local out = process(text)
+        if in_place then
+            local wfh = assert(io.open(f, "w"))
+            wfh:write(out)
+            wfh:close()
+        else
+            io.write(out)
+        end
+    end
+end
+
+-- summary to stderr so stdout stays clean
+local kinds = {}
+for k in pairs(counts) do kinds[#kinds + 1] = k end
+table.sort(kinds)
+if #kinds > 0 then
+    local parts = {}
+    for _, k in ipairs(kinds) do
+        parts[#parts + 1] = string.format("%s x%d", k, counts[k])
+    end
+    io.stderr:write("redacted: " .. table.concat(parts, ", ") .. "\n")
+end
