@@ -1,106 +1,94 @@
 # common packages
 { pkgs, inputs, ... }:
 [
-  pkgs.binutils
-  # tools
-  pkgs.git-crypt
-  pkgs.gnupg
-  pkgs.lsof
-  pkgs.tldr
-  pkgs.w3m
-  pkgs.sshfs
-  pkgs.fio
-  pkgs.acpi
-  pkgs.ncmpcpp
-  pkgs.qemu
+  # cli tools
+  pkgs.rsync
+  pkgs.eza
+  pkgs.sd
+  pkgs.pv
+  pkgs.ripgrep
+  pkgs.fd
+  pkgs.choose
+  pkgs.bat
+  pkgs.fzf
+  pkgs.jq
+  pkgs.yq
+  pkgs.just
   pkgs.direnv
+  pkgs.expect
+  pkgs.killall
+  pkgs.concurrently
+  pkgs.tldr
+  pkgs.htop
+  pkgs.btop
+  pkgs.lsof
+  pkgs.acpi
+  pkgs.fio
+  pkgs.bcc
+  pkgs.bandwhich
+  pkgs.ntp
+  pkgs.systemctl-tui
+  pkgs.inetutils
+  pkgs.socat
+  pkgs.sshfs
+  pkgs.openssl
+  pkgs.w3m
+  pkgs.gnupg
+  pkgs.pinentry-curses
+  pkgs.git-crypt
   pkgs.sops
   pkgs.age
-  pkgs.graphviz
   pkgs.ssh-to-age
+  pkgs.p7zip
+  pkgs.unar
   pkgs.pandoc
-  pkgs.gnupatch
-  pkgs.xterm
+  pkgs.graphviz
+  pkgs.graph-easy
   pkgs.imagemagick
-  pkgs.ntp
-  pkgs.bandwhich
-  pkgs.binsider
-  pkgs.openssl
-  pkgs.yq
-  pkgs.jq
-  pkgs.bcc
+  pkgs.chafa
+  pkgs.libsixel
+  pkgs.lsix
+  pkgs.ncmpcpp
   pkgs.gum
   pkgs.glow
   pkgs.skate
   pkgs.nap
   pkgs.slides
-  pkgs.chafa
-  pkgs.graph-easy
   pkgs.confetty
-  pkgs.p7zip
-  pkgs.github-copilot-cli
-  pkgs.unar
-  pkgs.tokei
-  pkgs.scanmem
-  pkgs.minisat
-  pkgs.concurrently
-
-  # new core
-  pkgs.rsync
-  pkgs.eza
-  pkgs.sd
-  pkgs.pv
-  pkgs.htop
-  pkgs.inetutils
-  pkgs.ripgrep
-  pkgs.btop
-  pkgs.killall
-  pkgs.expect
-  pkgs.fd
-  pkgs.choose
-  pkgs.bat
-  pkgs.fzf
-  pkgs.just
-
-  # tui
   pkgs.regex-tui
-  pkgs.systemctl-tui
-  pkgs.nix-inspect
+
+  # dev
+  pkgs.gcc
+  pkgs.binutils
+  pkgs.lld
+  pkgs.nasm
+  pkgs.gnumake
+  pkgs.cmake
+  pkgs.bear
+  pkgs.gnupatch
+  pkgs.clang-tools
+  pkgs.tree-sitter
+  pkgs.tokei
+  pkgs.minisat
+  pkgs.gdb
   pkgs.cgdb
-
-  # nix
-  pkgs.any-nix-shell
-  pkgs.nixfmt
-  pkgs.nix-du
-
-  # apps
+  pkgs.valgrind
+  pkgs.binsider
+  pkgs.scanmem
+  pkgs.nodejs
+  pkgs.lua
+  pkgs.microhs
+  pkgs.lua-language-server
+  pkgs.bash-language-server
+  pkgs.typescript-language-server
+  pkgs.pyright
   pkgs.awscli
   pkgs.opentofu
-  pkgs.tree-sitter
+  pkgs.qemu
   pkgs.claude-code
   pkgs.antigravity-cli
   pkgs.pi-coding-agent
-
-  # langs
-  pkgs.valgrind
-  pkgs.gnumake
-  pkgs.nixd
-  pkgs.bash-language-server
-  pkgs.typescript-language-server
-  pkgs.cmake
-  pkgs.nodejs
-  pkgs.gcc
-  pkgs.clang-tools
-  pkgs.gdb
-  pkgs.lld
-  pkgs.bear
-  pkgs.nasm
-  pkgs.lua
-  pkgs.lua-language-server
-  pkgs.microhs
-  pkgs.pyright
-
-  # python deps
+  pkgs.github-copilot-cli
   (let
     python = pkgs.python312.override {
       packageOverrides = final: prev: {
@@ -113,7 +101,19 @@
     ps.jieba
   ]))
 
-  # font
+  # nix
+  pkgs.any-nix-shell
+  pkgs.nixfmt
+  pkgs.nixd
+  pkgs.nix-du
+  pkgs.nix-tree
+  pkgs.nix-visualize
+  pkgs.nix-diff
+  pkgs.nix-index
+  pkgs.nix-inspect
+  pkgs.nvd
+
+  # fonts
   pkgs.fira-code
   pkgs.paratype-pt-mono
   pkgs.apl386
@@ -130,26 +130,17 @@
   pkgs.zpix-pixel-font
   pkgs.corefonts
 
-  # nix
-  pkgs.nix-tree
-  pkgs.nix-visualize
-  pkgs.nix-diff
-  pkgs.nvd
-  pkgs.nix-index
-
-  # X
+  # desktop
+  pkgs.xterm
   pkgs.xset
   pkgs.xinput
-  pkgs.brightnessctl
   pkgs.xdotool
   pkgs.xtitle
   pkgs.xdo
-  pkgs.pinentry-curses
   pkgs.xclip
   pkgs.scrot
   pkgs.xscreenruler
-
-  # wayland
+  pkgs.brightnessctl
   pkgs.cage
   pkgs.foot
   pkgs.swaybg
@@ -159,22 +150,17 @@
   pkgs.grim
   pkgs.slurp
   pkgs.kooha
-
-  pkgs.libsixel
-  pkgs.lsix
-  pkgs.imagemagick
-
   pkgs.pinta
-  pkgs.ibus
-  pkgs.ibus-engines.pinyin
   pkgs.nautilus
-  pkgs.qt5.qttools
   pkgs.xournalpp
-  pkgs.blueman
   pkgs.mupdf
   pkgs.zathura
+  pkgs.blueman
   pkgs.font-manager
+  pkgs.ibus
+  pkgs.ibus-engines.pinyin
+  pkgs.qt5.qttools
 
-  # Mine
+  # mine
   (inputs.nixon.packages.${pkgs.system}.default)
 ]
