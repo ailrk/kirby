@@ -57,6 +57,26 @@
         "type": "github"
       }
     },
+    "gyt": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797546538,
+        "narHash": "sha256-jcnR/Pia8Nwz/E+UogR/EgdaVC62m4tiUtrqKhTjn9w=",
+        "owner": "ailrk",
+        "repo": "gyt",
+        "rev": "6aca70032755de8cfb40d7f75f7cb0c5a5877b3c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ailrk",
+        "repo": "gyt",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -76,6 +96,26 @@
         "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
+      }
+    },
+    "lopan": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797804636,
+        "narHash": "sha256-7GrYYnBnKLBqRqkDhjzkKq7lsc++6N30CfSqK8H6HvQ=",
+        "ref": "refs/heads/master",
+        "rev": "40471af8764c2925d25fbc1fbdc4552ac7226fbe",
+        "revCount": 95,
+        "type": "git",
+        "url": "ssh://git@github.com/ailrk/lopan"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/ailrk/lopan"
       }
     },
     "neovim-nightly": {
@@ -222,7 +262,9 @@
     },
     "root": {
       "inputs": {
+        "gyt": "gyt",
         "home-manager": "home-manager",
+        "lopan": "lopan",
         "neovim-nightly": "neovim-nightly",
         "nixgl": "nixgl",
         "nixon": "nixon",

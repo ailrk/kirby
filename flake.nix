@@ -38,6 +38,16 @@
       url = "github:gi-dellav/zerostack";
       flake = false;
     };
+
+    gyt = {
+      url = "github:ailrk/gyt";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    lopan = {
+      url = "git+ssh://git@github.com/ailrk/lopan";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, sops-nix, ... }@inputs: {
