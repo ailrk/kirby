@@ -147,6 +147,7 @@
   pkgs.mpvpaper
   pkgs.wlr-randr
   pkgs.wf-recorder
+  pkgs.waypipe
   pkgs.grim
   pkgs.slurp
   pkgs.kooha
