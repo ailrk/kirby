@@ -48,6 +48,11 @@
       url = "git+ssh://git@github.com/ailrk/lopan";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    heappopotamus = {
+      url = "git+ssh://git@github.com/ailrk/heappopotamus";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, sops-nix, ... }@inputs: {

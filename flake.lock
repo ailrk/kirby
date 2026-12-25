@@ -77,6 +77,26 @@
         "type": "github"
       }
     },
+    "heappopotamus": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798152796,
+        "narHash": "sha256-tV7iJYRAHQeiwZKK5UMJdXegqZxl96+x2N61rgioCLI=",
+        "ref": "refs/heads/master",
+        "rev": "bede2179c94238ad52054cb4b44633b58b65cba3",
+        "revCount": 55,
+        "type": "git",
+        "url": "ssh://git@github.com/ailrk/heappopotamus"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/ailrk/heappopotamus"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -263,6 +283,7 @@
     "root": {
       "inputs": {
         "gyt": "gyt",
+        "heappopotamus": "heappopotamus",
         "home-manager": "home-manager",
         "lopan": "lopan",
         "neovim-nightly": "neovim-nightly",

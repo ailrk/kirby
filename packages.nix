@@ -166,4 +166,5 @@
   (inputs.nixon.packages.${pkgs.system}.default)
   (inputs.gyt.packages.${pkgs.system}.default)
   (inputs.lopan.packages.${pkgs.system}.default)
+  (inputs.heappopotamus.packages.${pkgs.system}.default)
 ]
