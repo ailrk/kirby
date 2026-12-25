@@ -77,6 +77,26 @@
         "type": "github"
       }
     },
+    "heappopotamus": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798152796,
+        "narHash": "sha256-tV7iJYRAHQeiwZKK5UMJdXegqZxl96+x2N61rgioCLI=",
+        "ref": "refs/heads/master",
+        "rev": "bede2179c94238ad52054cb4b44633b58b65cba3",
+        "revCount": 55,
+        "type": "git",
+        "url": "ssh://git@github.com/ailrk/heappopotamus"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/ailrk/heappopotamus"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -105,11 +125,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797899627,
-        "narHash": "sha256-J7KnOosZ7C3LsrLW21sgwnwoljXF2+CkrKX7EC2l21A=",
+        "lastModified": 1798157558,
+        "narHash": "sha256-HEk74BEsHNpmGedDmcAtLzLqtPfsnncxZjqwD6REYrQ=",
         "ref": "refs/heads/master",
-        "rev": "9ebb4d0f5354f27c2e6f101ed214860dca4a40ce",
-        "revCount": 179,
+        "rev": "4247db230c64fe75356c57ce09335b05d6540ec7",
+        "revCount": 320,
         "type": "git",
         "url": "ssh://git@github.com/ailrk/lopan"
       },
@@ -127,11 +147,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797897763,
-        "narHash": "sha256-Pzd7eK6zyZmfj3Gy/LCI1TiIMB+H8dMauJYQ/vd2Z6o=",
+        "lastModified": 1798157124,
+        "narHash": "sha256-lNLlKE3y/xseZ9WueeSBBppyIiW+XGXxyeGi5Da2+WE=",
         "owner": "nix-community",
         "repo": "neovim-nightly-overlay",
-        "rev": "9b76ae8c1f2196273b71e02674d19c1cc66f88be",
+        "rev": "fa519f714f34c5d32c4ef4099327708e8eceb3ad",
         "type": "github"
       },
       "original": {
@@ -143,11 +163,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797880218,
-        "narHash": "sha256-h4ReGF5/0vgY+CrPqslDuEMAi/FffWJhGg+q8bPmCVk=",
+        "lastModified": 1798122338,
+        "narHash": "sha256-69uQ8t+E5Xl2/vd78ZSYvZ1ur4VCMOxzI1TSCuZZZVs=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "b309885071162d95d25bebed7e4a8358d8b17f07",
+        "rev": "5db9fe91629e6ea103c2836f4600da2893f9c7d7",
         "type": "github"
       },
       "original": {
@@ -263,6 +283,7 @@
     "root": {
       "inputs": {
         "gyt": "gyt",
+        "heappopotamus": "heappopotamus",
         "home-manager": "home-manager",
         "lopan": "lopan",
         "neovim-nightly": "neovim-nightly",
@@ -328,11 +349,11 @@
     "zerostack": {
       "flake": false,
       "locked": {
-        "lastModified": 1797323847,
-        "narHash": "sha256-Av5WuCpHXfseZoQyj2M/3X/I+vWeEVJwldXjFOosOqk=",
+        "lastModified": 1798153057,
+        "narHash": "sha256-4Pa6je5/JIt6IvAF9NsaoFI0DuHYz4xk4jRzPV2y1eo=",
         "owner": "gi-dellav",
         "repo": "zerostack",
-        "rev": "d6bae22e97f6d95f36d2f5263bc04c8be0a187f0",
+        "rev": "2276fc9b7a911d6b741f0e78db947442c4a6b9ec",
         "type": "github"
       },
       "original": {
