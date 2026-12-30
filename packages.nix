@@ -148,6 +148,8 @@
   pkgs.wlr-randr
   pkgs.wf-recorder
   pkgs.waypipe
+  pkgs.wayvnc
+  pkgs.wlvncc
   pkgs.grim
   pkgs.slurp
   pkgs.kooha
