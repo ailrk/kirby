@@ -84,11 +84,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798152796,
-        "narHash": "sha256-tV7iJYRAHQeiwZKK5UMJdXegqZxl96+x2N61rgioCLI=",
+        "lastModified": 1798161836,
+        "narHash": "sha256-Xsv0eAOsklyg+NC6KyQxDwTJr1jRdIhqdpUlQCacNnk=",
         "ref": "refs/heads/master",
-        "rev": "bede2179c94238ad52054cb4b44633b58b65cba3",
-        "revCount": 55,
+        "rev": "ca43edba61165e754fa703b3635cd4c26e1e22fd",
+        "revCount": 56,
         "type": "git",
         "url": "ssh://git@github.com/ailrk/heappopotamus"
       },
@@ -125,11 +125,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798157558,
-        "narHash": "sha256-HEk74BEsHNpmGedDmcAtLzLqtPfsnncxZjqwD6REYrQ=",
+        "lastModified": 1798162647,
+        "narHash": "sha256-wrR53cDjPJnx5dyA+uWsk14kJBWuCpuDawtqCIn63jU=",
         "ref": "refs/heads/master",
-        "rev": "4247db230c64fe75356c57ce09335b05d6540ec7",
-        "revCount": 320,
+        "rev": "c6911e36d268a344c1946901a033ca5ea7907a74",
+        "revCount": 321,
         "type": "git",
         "url": "ssh://git@github.com/ailrk/lopan"
       },
