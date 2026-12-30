@@ -136,6 +136,12 @@ require("lazy").setup({
     },
 
     {
+        dir = vim.fn.expand("$HOME/repo/cbelt/editor/nvim"),
+        name = "cbelt",
+        lazy = false,
+    },
+
+    {
         dir = vim.fn.expand("$HOME/repo/live-preview.nvim"),
         config = function()
             require("live_preview").setup({

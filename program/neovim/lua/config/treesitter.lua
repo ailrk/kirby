@@ -1,6 +1,7 @@
 -- =============================================================================
 -- TREE-SITTER (main branch)
 -- =============================================================================
+
 local required_parsers = {
     "haskell", "c", "lua", "vim", "vimdoc", "query", "markdown",
     "markdown_inline", "yaml", "nix", "toml", "html", "rust", "python",
@@ -34,3 +35,4 @@ vim.api.nvim_create_autocmd("FileType", {
         end
     end,
 })
+
