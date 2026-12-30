@@ -84,11 +84,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798306180,
-        "narHash": "sha256-GzVGnwljfkkUQXqxuD5Ab6jbxN7Qagw9PjFYH/TGYMI=",
+        "lastModified": 1798578208,
+        "narHash": "sha256-yXz4RAWtH4WoBakQBMpFXKVicn6UK+conVCUo9hZ4uQ=",
         "ref": "refs/heads/master",
-        "rev": "5cd74ba2ed99f8e9ae1ed430c93f914201f3e8a6",
-        "revCount": 139,
+        "rev": "76960cbcbede53e39bb13185c79134ae9028202f",
+        "revCount": 584,
         "type": "git",
         "url": "ssh://git@github.com/ailrk/heappopotamus"
       },
@@ -104,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797704460,
-        "narHash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8=",
+        "lastModified": 1798557078,
+        "narHash": "sha256-XPuF1O8pJPhSQf6oWBFROy2AvwzpNk4UUcANKglFFGI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
+        "rev": "aa0a6b14241f00d344e1a56a9992a61be71b335a",
         "type": "github"
       },
       "original": {
@@ -120,30 +120,44 @@
     },
     "lopan": {
       "inputs": {
+        "lopan-code": "lopan-code",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-<<<<<<< HEAD
-        "lastModified": 1798162647,
-        "narHash": "sha256-wrR53cDjPJnx5dyA+uWsk14kJBWuCpuDawtqCIn63jU=",
+        "lastModified": 1798578645,
+        "narHash": "sha256-xd1cjEAyM/g/14ucWcHRHRYL0apQrnLBuG6IR4eIRwA=",
         "ref": "refs/heads/master",
-        "rev": "c6911e36d268a344c1946901a033ca5ea7907a74",
-        "revCount": 321,
-=======
-        "lastModified": 1798279671,
-        "narHash": "sha256-ZS9tMKPV+SGSjplG8Q6bFR2Qh3fvr7VoxurCeP+SGd0=",
-        "ref": "refs/heads/master",
-        "rev": "40d2fe7779ea053d946a0a81d47acb95a4bfda2f",
-        "revCount": 443,
->>>>>>> refs/remotes/origin/master
+        "rev": "9ac610c91453b0500344d16341a4c4a24e0e9dcf",
+        "revCount": 857,
         "type": "git",
         "url": "ssh://git@github.com/ailrk/lopan"
       },
       "original": {
         "type": "git",
         "url": "ssh://git@github.com/ailrk/lopan"
+      }
+    },
+    "lopan-code": {
+      "inputs": {
+        "nixpkgs": [
+          "lopan",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798566068,
+        "narHash": "sha256-lArUm3w3O94Q7qtxAgieoEhYEED8BZwjfNY7fMcOUlg=",
+        "owner": "ailrk",
+        "repo": "lopan-code",
+        "rev": "e4d17ea5936410be9573776ff09b3404dd561174",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ailrk",
+        "repo": "lopan-code",
+        "type": "github"
       }
     },
     "neovim-nightly": {
@@ -155,11 +169,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798243482,
-        "narHash": "sha256-U3+D5iIiaHvM1q4b9miuvpH0IPDt9QUiuNFxZ2JLJZk=",
+        "lastModified": 1798588971,
+        "narHash": "sha256-4ai+FItcMCu3lA4rqtRxXH22zDM6t24sOB9TpOZyGyE=",
         "owner": "nix-community",
         "repo": "neovim-nightly-overlay",
-        "rev": "a8b728d4f0add101363f1efe38917a7da7ca7743",
+        "rev": "28cce910aab26a7b01f25205c1407b577f724acc",
         "type": "github"
       },
       "original": {
@@ -171,11 +185,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798241506,
-        "narHash": "sha256-229gSBwglI1dAppUI4+ft5Tw/CpA0XXKGcTYUkXFwE8=",
+        "lastModified": 1798575188,
+        "narHash": "sha256-kcLMMuT25spNMF7NsAibb9pZZuqcLbKlFEzZVGq2nsM=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "0a0ed4e8a58d1bad588733f80dc6f421bdacb7f2",
+        "rev": "90c88882d50cb28b149de22ba75faed0d9b191f3",
         "type": "github"
       },
       "original": {
@@ -242,11 +256,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+        "lastModified": 1798465808,
+        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
         "type": "github"
       },
       "original": {
@@ -357,11 +371,11 @@
     "zerostack": {
       "flake": false,
       "locked": {
-        "lastModified": 1798303227,
-        "narHash": "sha256-wRMAZDmoQopPKzg5TB8RJNgmf3lOXzfXTsG1ITjqMqM=",
+        "lastModified": 1798490188,
+        "narHash": "sha256-V+cdjRaO31ubXHaJH3xkC1yXfngbUHeF2tUsJvJUZdw=",
         "owner": "gi-dellav",
         "repo": "zerostack",
-        "rev": "ca8899c9b5b4614b971dae2c4ded991eb7ed462e",
+        "rev": "3ae5a5afd9a2a9d4ae878818880f8f28308226b2",
         "type": "github"
       },
       "original": {
